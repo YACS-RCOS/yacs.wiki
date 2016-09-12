@@ -21,7 +21,7 @@ The process is as follows:
     $ docker-machine create --driver virtualbox default
     ```
 
-## Running the application
+## Running the Application
 1. Navigate to the yacs directory you cloned earlier
 
     ```
@@ -50,7 +50,7 @@ The process is as follows:
 
 And you're up and running!
 
-## Interacting with the application
+## Interacting with the Application
 
 Accessing the rails console or running other rails commands should typically be done from within the `web` container.
 
