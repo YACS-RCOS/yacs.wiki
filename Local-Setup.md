@@ -49,3 +49,22 @@ The process is as follows:
     ```
 
 And you're up and running!
+
+## Interacting with the application
+
+Accessing the rails console or running other rails commands should typically be done from within the `web` container.
+
+Obtaining a shell:
+```
+$ docker-compose run web bash
+```
+
+Enter the Rails console directly:
+```
+$ docker-compose run web rails c
+```
+
+Run the test suite:
+```
+$ docker-compose run web RAILS_ENV=test rake test
+```
