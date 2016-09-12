@@ -42,7 +42,7 @@ The process is as follows:
     ```
     $ docker-compose run web rake db:create db:migrate
     ```
-4. Start the containers and run the app
+4. Start the containers
 
     ```
     $ docker-compose up
@@ -59,7 +59,8 @@ You will first probably want to populate the database:
 $ docker-compose rake db:catalog:load
 ```
 
-Some other common tasks:
+Here are some examples for some other common tasks.
+
 
 Obtaining a shell:
 ```
