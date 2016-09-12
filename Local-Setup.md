@@ -36,7 +36,12 @@ The process is as follows:
     ```
     $ docker-compose build
     ```
-4. To start the containers and run the app
+4. Create the database and load the schema if necessary
+
+    ```
+    $ docker-compose run web rake db:create db:migrate
+    ```
+4. Start the containers and run the app
 
     ```
     $ docker-compose up
