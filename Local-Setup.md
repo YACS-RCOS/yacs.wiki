@@ -1,4 +1,4 @@
-## Initial Setup
+## Installing Dependencies
 Docker and docker-compose make the app very easy to run locally.
 Docker handles installing dependencies and ensures a correct environment.
 The process is as follows:
