@@ -54,6 +54,13 @@ And you're up and running!
 
 Accessing the rails console or running other rails commands should typically be done from within the `web` container.
 
+You will first probably want to populate the database:
+```
+$ docker-compose rake db:catalog:load
+```
+
+Some other common tasks:
+
 Obtaining a shell:
 ```
 $ docker-compose run web bash
