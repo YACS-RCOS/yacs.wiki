@@ -1,9 +1,10 @@
+## Initial Setup
 Docker and docker-compose make the app very easy to run locally.
 The process is as follows:
 
 1. Clone the repo:
     ```
-    git clone https://github.com/YACS-RCOS/yacs.git
+    $ git clone https://github.com/YACS-RCOS/yacs.git
     ```
 
 2. Install docker and docker-compose
@@ -13,10 +14,32 @@ The process is as follows:
     As the page says, on Windows or Mac OS, installing Docker Toolbox should give you everything you need.
     On Linux there are a few more steps.
 
-3. Start the app!
+3. Setup docker
+    If a default machine was not created, create one with:
     ```
-    cd <path-to-yacs>
-    docker-compose build && docker-compose up
+    $ docker-machine create --driver virtualbox default
+    ```
+
+## Running the application
+1. Navigate to the yacs directory you cloned earlier
+
+    ```
+    $ cd <path-to-yacs>
+    ```
+2. In every new shell, run the command
+
+    ```
+    $ eval "$(docker-machine env default)"
+    ```
+3. Build the app. You will need to re-run this command when making changes that affect the build
+
+    ```
+    $ docker-compose build
+    ```
+4. To start the containers and run the app
+
+    ```
+    $ docker-compose up
     ```
 
 And you're up and running!
