@@ -15,6 +15,16 @@ The process is as follows:
     As the page says, on Windows or Mac OS, installing Docker Toolbox should give you everything you need.
     On Linux there are a few more steps.
 
+    On Arch Linux, the Arch User Repositories contains convenient docker packages.
+    To install docker, docker-compose, and docker-machine on Arch Linux using pacaur:
+    ```
+    $ pacaur -S docker docker-compose docker-machine
+    ```
+    Once installed, start the docker systemd service from a superuser account.
+    ```
+    $ sudo systemctl start docker
+    ```
+
 3. Setup docker
     If a default machine was not created, create one with:
     ```
@@ -37,18 +47,32 @@ The process is as follows:
     ```
     $ docker-compose build
     ```
-4. Create the database and load the schema if necessary
+4. Create the database, load the schema (if necessary), and load the catalog
 
     ```
-    $ docker-compose run web rake db:create db:migrate
+    $ docker-compose run web rake db:create db:migrate catalog:load
     ```
+
+    On Arch Linux, run the following as a superuser.
+    By default, RAILS_ENV is not set.
+
+    ```
+    $ sudo docker-compose run web rake db:create db:migrate catalog:load RAILS_ENV=development
+    ```
+
 4. Start the containers
 
     ```
     $ docker-compose up
     ```
 
-And you're up and running!
+    On Arch Linux, run the following as a superuser.
+    By default, the following environment variables are empty: RAILS_ENV and WEB_CONCURRENCY.
+
+    ```
+    $ sudo RAILS_ENV=development WEB_CONCURRENCY=1 docker-compose up
+    ```
+And you're up and running at [home](http://127.0.0.1/)!
 
 ## Interacting with the Application
 
