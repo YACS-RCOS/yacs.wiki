@@ -15,13 +15,14 @@ The process is as follows:
     As the page says, on Windows or Mac OS, installing Docker Toolbox should give you everything you need.
     On Linux there are a few more steps.
 
-    On Arch Linux, the Arch User Repositories contains convenient docker packages.
-    To install docker, docker-compose, and docker-machine on Arch Linux using pacaur:
+    On Arch Linux, the AUR (Arch User Repository) contains convenient docker packages.
+    To install docker, docker-compose, and docker-machine on Arch Linux using the "pacaur" package manager:
     ```
     $ pacaur -S docker docker-compose docker-machine
     ```
-    Once installed, start the docker systemd service from a superuser account.
+    Once installed, enable and start the docker systemd service from a superuser account.
     ```
+    $ sudo systemctl enable docker
     $ sudo systemctl start docker
     ```
 
@@ -49,30 +50,26 @@ The process is as follows:
     ```
 4. Create the database, load the schema (if necessary), and load the catalog
 
+    By default, RAILS_ENV is set to production.
+
+    If you want to set up a development build instead, set RAILS_ENV to development in the .env file.
+
+    Once satisfied, run the following command to get started.
+
     ```
     $ docker-compose run web rake db:create db:migrate catalog:load
     ```
 
-    On Arch Linux, run the following as a superuser.
-    By default, RAILS_ENV is not set.
-
-    ```
-    $ sudo docker-compose run web rake db:create db:migrate catalog:load RAILS_ENV=development
-    ```
+    If you get the following error message "/usr/src/app/Gemfile not found," run the command above as a superuser.
 
 4. Start the containers
+
+    If you previously saw the error message, run the following command as a superuser.
 
     ```
     $ docker-compose up
     ```
-
-    On Arch Linux, run the following as a superuser.
-    By default, the following environment variables are empty: RAILS_ENV and WEB_CONCURRENCY.
-
-    ```
-    $ sudo RAILS_ENV=development WEB_CONCURRENCY=1 docker-compose up
-    ```
-And you're up and running at [home](http://127.0.0.1/)!
+    And you're up and running at [home](http://127.0.0.1/)!
 
 ## Interacting with the Application
 
@@ -100,3 +97,11 @@ Run the test suite:
 ```
 $ docker-compose run web RAILS_ENV=test rake test
 ```
+
+## Wiping After Docker
+
+By default, Docker does not clean up after itself. This behavior caused my Chromebook Pixel (2015) to run out of SSD space (64GB) in less than 2 weeks because docker keeps old containers and images on storage forever.
+
+I found a wonderful package on the AUR that resolved this issue for me. It's called "[docker-gc](https://aur.archlinux.org/packages/docker-gc-git/)" and it was created by Spotify.
+
+I run it as a hourly cron job. Now I have over 15 GB of space to work with, thanks to docker-gc.
