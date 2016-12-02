@@ -71,6 +71,16 @@ The process is as follows:
     ```
     And you're up and running at [home](http://127.0.0.1/)!
 
+## Troubleshooting
+
+If you see a (Bundler::GemNotFound) error, run the following:
+
+```
+$ rm Gemfile.lock
+$ docker-compose build
+```
+
+
 ## Interacting with the Application
 
 Accessing the rails console or running other rails commands should typically be done from within the `web` container.
