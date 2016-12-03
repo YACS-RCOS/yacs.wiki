@@ -50,12 +50,6 @@ The process is as follows:
     ```
 4. Create the database, load the schema (if necessary), and load the catalog
 
-    By default, RAILS_ENV is set to production.
-
-    If you want to set up a development build instead, set RAILS_ENV to development in the .env file.
-
-    Once satisfied, run the following command to get started.
-
     ```
     $ docker-compose run web rake db:create db:migrate catalog:load
     ```
