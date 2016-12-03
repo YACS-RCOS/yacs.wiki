@@ -13,7 +13,7 @@ The process is as follows:
     ```
 2. Rebuild YACS
     ```
-    $ docker-compose run web rake assets:precompile
+    $ docker-compose build
     ```
 
 3. Create and populate new production database
