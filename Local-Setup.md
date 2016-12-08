@@ -38,7 +38,7 @@ The process is as follows:
     ```
     $ cd <path-to-yacs>
     ```
-2. In every new shell, run the command
+2. If you are running docker in a VM, the following command should be run in every shell
 
     ```
     $ eval "$(docker-machine env default)"
@@ -102,10 +102,10 @@ Run the test suite:
 $ docker-compose run web RAILS_ENV=test rake test
 ```
 
-## Wiping After Docker
+## Cleaning Up After Docker
 
-By default, Docker does not clean up after itself. This behavior caused my Chromebook Pixel (2015) to run out of SSD space (64GB) in less than 2 weeks because docker keeps old containers and images on storage forever.
+By default, Docker does not clean up after itself. This can be a problem on machines with smaller hard drives.
 
-I found a wonderful package on the AUR that resolved this issue for me. It's called "[docker-gc](https://aur.archlinux.org/packages/docker-gc-git/)" and it was created by Spotify.
-
-I run it as a hourly cron job. Now I have over 15 GB of space to work with, thanks to docker-gc.
+Depending on your system, there may be a package available that can clean up after docker automatically. There are many such tools available, and a few are listed below by OS:
+- Arch (AUR) - [docker-gc](https://aur.archlinux.org/packages/docker-gc-git/)
+- Mac OS (brew) - [docker-clean](https://github.com/ZZROTDesign/docker-clean)
