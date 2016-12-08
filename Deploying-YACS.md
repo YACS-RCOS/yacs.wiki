@@ -1,23 +1,35 @@
 ## Production Deployment
 
-The process is as follows:
+The process for deploying YACS is detailed here. This process has been tested on Ubuntu 16.04, but should theoretically work on any system that supports Docker and docker-compose. A number of scripts for common tasks are located in the <project root>/bin folder. If you find these scripts to be unsuitable or incomplete, please feel free to submit a pull request.
 
-1. Set the RAILS_ENV variable to "production"
+1. Install Docker and docker-compose. See [the Wiki page](https://github.com/YACS-RCOS/yacs/wiki/Installing-Docker-and-Compose).
+
+2. Clone the repo
+
+    ```
+    $ git clone https://github.com/YACS-RCOS/yacs.git
+    $ cd yacs
+    ```
+
+3. Configure git identity (if the global git identity is not set). Any values can be used, but this should be set for the update script to work properly.
+
+    ```
+    $ git config --global user.name <Your Name>
+    $ git config --global user.email <Your eMail>
+    ```
+
+4. Set the RAILS_ENV environment variable to "production"
     
-    Located in the .env file, previously set to "development" by default
+    This can be accomplished by adding the line:
 
-2. Precompile assets and delete index.html to recreate it when rebuilt
     ```
-    $ docker-compose run web rake assets:precompile
-    $ docker-compose run web rm public/index.html
-    ```
-2. Rebuild YACS
-    ```
-    $ docker-compose build
+    export RAILS_ENV=production
     ```
 
-3. Create and populate new production database
+    to your `~/.bashrc` or equivalent, or by changing the line `RAILS_ENV=development` to ` RAILS_ENV=production` in the `.env` file.
 
-4. Run setup-production.sh and answer prompts
-
-5. Run YACS
+5. Run the deployment script
+    ```
+    $ bin/yacs-update-deploy
+    ```
+    And the server should now be running as a daemon!
