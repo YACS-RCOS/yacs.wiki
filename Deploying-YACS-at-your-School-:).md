@@ -33,3 +33,5 @@ The process for deploying YACS is detailed here. This process has been tested on
     $ bin/yacs-update-deploy
     ```
     And the server should now be running as a daemon!
+
+## Starting and Stopping the Server
