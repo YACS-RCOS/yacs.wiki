@@ -1,3 +1,7 @@
+## Docker?
+
+YACS uses docker to (try to) make development and deployment easy and consistent. The current docker-compose setup is designed with a single-host setup in mind. Although a distributed services approach would be desirable for some, we chose to support a single-host setup for now because it is more accessible, requires less devops work, and, most importantly, can easily be deployed to existing resources that are likely already available at most universities at no additional cost. If you disagree with this model, we'd love to hear your proposal for an alternative deployment model.
+
 ## Installing docker and docker-compose
 
 See the installation instructions at https://docs.docker.com/compose/install/. This is the point of truth for Docker and compose installation for YACS. Some notes are provided here that may be useful, but defer to the official documentation for any matters of importance.
