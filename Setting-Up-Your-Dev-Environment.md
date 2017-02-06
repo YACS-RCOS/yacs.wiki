@@ -54,11 +54,9 @@ The process is as follows:
     $ docker-compose run web rake db:create db:migrate catalog:load
     ```
 
-    If you get the following error message "/usr/src/app/Gemfile not found," run the command above as a superuser.
+    If you get the following error message "/usr/src/app/Gemfile not found," run the build command above as a superuser. **Note** that this will require you to run all docker steps as a superuser from this point on.
 
 4. Start the containers
-
-    If you previously saw the error message, run the following command as a superuser.
 
     ```
     $ docker-compose up
