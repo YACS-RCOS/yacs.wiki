@@ -13,12 +13,13 @@ The process is as follows:
     See the installation instructions at https://docs.docker.com/compose/install/.
 
     As the page says, on Windows or Mac OS, installing Docker Toolbox should give you everything you need.
+    
     On Linux there are a few more steps.
 
     On Arch Linux, the AUR (Arch User Repository) contains convenient docker packages.
-    To install docker, docker-compose, and docker-machine on Arch Linux using the "pacaur" package manager:
+    To install docker and docker-compose on Arch Linux using the "pacaur" package manager:
     ```
-    $ pacaur -S docker docker-compose docker-machine
+    $ pacaur -S docker docker-compose
     ```
     Once installed, enable and start the docker systemd service from a superuser account.
     ```
@@ -26,7 +27,7 @@ The process is as follows:
     $ sudo systemctl start docker
     ```
 
-3. Setup docker
+3. Setup docker (Windows, Mac)
     If a default machine was not created, create one with:
     ```
     $ docker-machine create --driver virtualbox default
