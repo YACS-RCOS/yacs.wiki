@@ -44,23 +44,28 @@ The process is as follows:
     ```
     $ eval "$(docker-machine env default)"
     ```
-3. Build the app. You will need to re-run this command when making changes that affect the build
+3. Generate SSL certificates for local use
+    ```
+    $ bin/yacs-generate-cert
+    ```
+
+4. Build the app. You will need to re-run this command when making changes that affect the build
 
     ```
-    $ docker-compose build
+    $ bin/yacs-build
     ```
-4. Create the database, load the schema (if necessary), and load the catalog
+5. Create the database, load the schema (if necessary), and load the catalog
 
     ```
-    $ docker-compose run web rake db:create db:migrate catalog:load
+    $ bin/yacs-dbsetup
     ```
 
     If you get the following error message "/usr/src/app/Gemfile not found," run the build command above as a superuser. **Note** that this will require you to run all docker steps as a superuser from this point on.
 
-4. Start the containers
+6. Start the containers
 
     ```
-    $ docker-compose up
+    $ bin/yacs-start
     ```
     And you're up and running at [home](http://127.0.0.1/)!
 
