@@ -85,7 +85,7 @@ Accessing the rails console or running other rails commands should typically be 
 
 You will first probably want to populate the database:
 ```
-$ docker-compose rake db:catalog:load
+$ docker-compose run web rake catalog:load
 ```
 
 Here are some examples for some other common tasks.
