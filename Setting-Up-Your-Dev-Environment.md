@@ -16,11 +16,6 @@ The process is as follows:
     
     On Linux there are a few more steps.
 
-    On Arch Linux, the AUR (Arch User Repository) contains convenient docker packages.
-    To install docker and docker-compose on Arch Linux using the "pacaur" package manager:
-    ```
-    $ pacaur -S docker docker-compose
-    ```
     Once installed, enable and start the docker systemd service from a superuser account.
     ```
     $ sudo systemctl enable docker
